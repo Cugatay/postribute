@@ -23,9 +23,9 @@ export default function FAQs() {
       <Accordion type="single" collapsible className="mt-5 w-full">
         {[
           {
-            question: "How AdDissolve Works?",
+            question: "How Postribute Works?",
             answer:
-              "AdDissolve works by analyzing your content and automatically distributing it to relevant platforms and audiences. Our AI-powered system matches your content with interested users across the web.",
+              "Postribute works by analyzing your content and automatically distributing it to relevant platforms and audiences. Our AI-powered system matches your content with interested users across the web.",
           },
           {
             question: "How do you find consumers for me?",
@@ -35,10 +35,10 @@ export default function FAQs() {
           {
             question: "What kind of content should I have?",
             answer:
-              "AdDissolve works with various content types including blog posts, articles, videos, podcasts, and social media content. The key is to create valuable, engaging content that provides solutions or entertainment to your target audience.",
+              "Postribute works with various content types including blog posts, articles, videos, podcasts, and social media content. The key is to create valuable, engaging content that provides solutions or entertainment to your target audience.",
           },
           {
-            question: "How much traffic can I get using AdDissolve?",
+            question: "How much traffic can I get using Postribute?",
             answer:
               "Our platform guarantees at least 50,000 organic views for each piece of content. Many of our users see significantly higher numbers depending on content quality and relevance.",
           },

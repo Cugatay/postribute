@@ -7,10 +7,10 @@ export default function FeatureOne() {
         <div className="grid items-center gap-8 md:grid-cols-2">
           <div className="space-y-4">
             <h2 className="text-primary text-2xl font-bold tracking-tight md:text-4xl">
-              Deliver your content to a worldwide audience
+              Distribute your content to a worldwide audience
             </h2>
             <p className="text-muted-foreground text-lg">
-              Your content deserves more attention. AdDissolve automates the
+              Your content deserves more attention. Postribute automates the
               process of getting attention. This way, creating value is the only
               step you need to complete!
             </p>
@@ -31,7 +31,7 @@ export default function FeatureOne() {
           <div className="flex justify-center lg:justify-end">
             <Image
               src="/placeholder.jpg"
-              alt="AdDissolve worldwide audience"
+              alt="Postribute worldwide audience"
               width={540}
               height={376}
               className="rounded-lg"

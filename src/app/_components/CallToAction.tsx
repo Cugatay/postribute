@@ -12,7 +12,7 @@ export default function CallToAction() {
         <p className="text-muted-foreground mt-5 text-lg">
           We automated every step for delivering your content to tens of
           thousands of people. <br />
-          With AdDissolve, focus only on creating value, we&apos;ll deliver it
+          With Postribute, focus only on creating value, we&apos;ll deliver it
           for you.
         </p>
         <Link href="/register">

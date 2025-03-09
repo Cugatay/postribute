@@ -10,11 +10,11 @@ export default function Footer() {
           <div>
             <Link href="/" className="flex items-center">
               <span className="text-xl font-bold text-blue-600">
-                AdDissolve
+                Postribute
               </span>
             </Link>
             <p className="text-muted-foreground mt-2 text-sm">
-              © {new Date().getFullYear()} AdDissolve. All rights reserved.
+              © {new Date().getFullYear()} Postribute. All rights reserved.
             </p>
           </div>
           <div className="space-y-4">

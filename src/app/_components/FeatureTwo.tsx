@@ -9,7 +9,7 @@ export default function FeatureTwo() {
           <div className="flex justify-center lg:justify-start">
             <Image
               src="/placeholder.jpg"
-              alt="AdDissolve communication"
+              alt="Postribute communication"
               width={540}
               height={376}
               className="rounded-lg"
@@ -22,13 +22,13 @@ export default function FeatureTwo() {
             </h2>
             <p className="text-muted-foreground text-lg">
               Not only reach consumers automatically, but read their messages
-              from 50+ platforms only using AdDissolve. Answer and react to them
+              from 50+ platforms only using Postribute. Answer and react to them
               easily with one click.
             </p>
             <ul className="space-y-3">
               {[
                 "Don't miss anything, see every reaction and comment",
-                "No need to be distracted, stay only in AdDissolve",
+                "No need to be distracted, stay only in Postribute",
                 "Get notified for the rest of the web using a single platform",
               ].map((item, i) => (
                 <li key={i} className="flex items-center">

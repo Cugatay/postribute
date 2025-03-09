@@ -20,7 +20,7 @@ export default function Hero() {
             {/* of your value instantly */}
           </h1>
           <p className="text-muted-foreground max-w-[480px] text-base font-light tracking-wide lg:text-xl">
-            Running a business is hard enough. AdDissolve finds thousands of
+            Running a business is hard enough. Postribute finds thousands of
             consumers automatically for you
           </p>
           <div>
@@ -39,7 +39,7 @@ export default function Hero() {
               </div>
               <p className="text-sm font-medium">
                 1,000+ content like yours <br className="hidden lg:flex" />
-                got noticed via AdDissolve
+                got noticed via Postribute
               </p>
             </div>
           </div>
@@ -47,7 +47,7 @@ export default function Hero() {
         <div className="flex justify-center lg:justify-end">
           <Image
             src="/placeholder.jpg"
-            alt="AdDissolve illustration"
+            alt="Postribute illustration"
             width={540}
             height={376}
             className="rounded-lg"
@@ -60,7 +60,7 @@ export default function Hero() {
         {[
           {
             title: "Find Audience Automatically",
-            text: "We automated the process of reaching to people. Just create your content, post it with AdDissolve, and wait for your organic viewers!",
+            text: "We automated the process of reaching to people. Just create your content, post it with Postribute, and wait for your organic viewers!",
             icon: Search,
           },
           {
