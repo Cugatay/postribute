@@ -1,0 +1,51 @@
+export default function Testimonials() {
+  return (
+    <section
+      id="testimonials"
+      className="mt-28 grid gap-8 md:grid-cols-3 lg:mt-48"
+    >
+      {[
+        {
+          quote:
+            "As a technical founder, I knew nothing about showing my content to the world, and I still don't! AdDissolve handles every step for me to reach an organic worldwide audience. Now each content I publish gets 65,000 views without me doing anything.",
+          name: "Alex Johnson",
+          // title: "CTO, TechStart",
+        },
+        {
+          quote:
+            "I was in search of a simple marketing tool, because as a blogger I liked creating content, not marketing it. When I found AdDissolve, I looked nowhere else again. They give a promise that no one else can: Getting your content in front of 50,000 people instantly.",
+          name: "Sarah Williams",
+          // title: "Content Creator",
+        },
+        {
+          quote:
+            "AdDissolve found thousands of engaged consumers for me. People came to my content and not only read it, but they also looked at my landing page and registered for my SaaS too. This is something I wouldn't achieve without working for months.",
+          name: "Michael Chen",
+          // title: "Founder, SaaSPlatform",
+        },
+      ].map((testimonial, i) => (
+        <div
+          key={i}
+          className="flex flex-col justify-between rounded-lg border p-5"
+        >
+          <p className="text-primary text-lg">
+            &quot;{testimonial.quote}&quot;
+          </p>
+
+          <div className="mt-8">
+            <div className="bg-primary/30 h-12 w-12 rounded-full"></div>
+
+            <div>
+              <p className="text-primary mt-2 font-medium">
+                {testimonial.name}
+              </p>
+              {/* <p className="text-muted-foreground text-sm"> */}
+              {/*   {testimonial.title} */}
+              {/* </p> */}
+            </div>
+          </div>
+        </div>
+      ))}
+    </section>
+  );
+}
