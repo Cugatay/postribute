@@ -6,7 +6,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { useRef, useState } from "react";
-import { signIn, useSession } from "next-auth/react";
+import { signIn /* useSession */ } from "next-auth/react";
 
 export default function LoginPage() {
   const emailRef = useRef<HTMLInputElement>(null);
@@ -14,8 +14,7 @@ export default function LoginPage() {
   const [isPasswordHidden, setIsPasswordHidden] = useState(true);
   const [error, setError] = useState("");
 
-  const { data: session } = useSession();
-  console.log({ session });
+  // const { data: session } = useSession();
 
   return (
     <div className="flex min-h-screen w-full">
