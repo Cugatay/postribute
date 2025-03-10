@@ -8,19 +8,19 @@ export default function Testimonials() {
         {
           quote:
             "As a technical founder, I knew nothing about showing my content to the world, and I still don't! Postribute handles every step for me to reach an organic worldwide audience. Now each content I publish gets 65,000 views without me doing anything.",
-          name: "Alex Johnson",
+          name: "Yusuf Kinatas",
           // title: "CTO, TechStart",
         },
         {
           quote:
             "I was in search of a simple marketing tool, because as a blogger I liked creating content, not marketing it. When I found Postribute, I looked nowhere else again. They give a promise that no one else can: Getting your content in front of 50,000 people instantly.",
-          name: "Sarah Williams",
+          name: "Emir Tekin",
           // title: "Content Creator",
         },
         {
           quote:
             "Postribute found thousands of engaged consumers for me. People came to my content and not only read it, but they also looked at my landing page and registered for my SaaS too. This is something I wouldn't achieve without working for months.",
-          name: "Michael Chen",
+          name: "Talha Girgin",
           // title: "Founder, SaaSPlatform",
         },
       ].map((testimonial, i) => (
