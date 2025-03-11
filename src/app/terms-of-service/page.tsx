@@ -65,7 +65,7 @@ export default function TermsOfService() {
             >
               I am Çağatay Kaydır, operating as an independent service provider
               under Postribute, residing in Turkey (&quot;I,&quot;
-              &quot;me,&quot; &quot;my&quot;).
+              &quot;me,&quot; &quot;my&quot;)
             </span>
             <span style={{ fontSize: 15 }}>
               <span data-custom-class="body_text">
