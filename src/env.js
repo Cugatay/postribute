@@ -16,6 +16,9 @@ export const env = createEnv({
     // DATABASE_URL: z.string().url(),
     TURSO_DATABASE_URL: z.string(),
     TURSO_AUTH_TOKEN: z.string(),
+    PAYTR_MERCHANT_ID: z.string(),
+    PAYTR_MERCHANT_KEY: z.string(),
+    PAYTR_MERCHANT_SALT: z.string(),
     NODE_ENV: z
       .enum(["development", "test", "production"])
       .default("development"),
@@ -43,6 +46,9 @@ export const env = createEnv({
     // DATABASE_URL: process.env.DATABASE_URL,
     TURSO_DATABASE_URL: process.env.TURSO_DATABASE_URL,
     TURSO_AUTH_TOKEN: process.env.TURSO_AUTH_TOKEN,
+    PAYTR_MERCHANT_ID: process.env.PAYTR_MERCHANT_ID,
+    PAYTR_MERCHANT_KEY: process.env.PAYTR_MERCHANT_KEY,
+    PAYTR_MERCHANT_SALT: process.env.PAYTR_MERCHANT_SALT,
 
     NODE_ENV: process.env.NODE_ENV,
   },

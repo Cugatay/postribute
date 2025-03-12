@@ -22,7 +22,7 @@ export default function Sidebar() {
 
         <button
           onClick={() => signOut()}
-          className="text-muted-foreground flex items-center gap-3 rounded-md text-sm font-medium"
+          className="text-muted-foreground flex items-center gap-1 rounded-md text-sm font-medium"
         >
           <LogOut className="h-4 w-4" />
           Sign out
