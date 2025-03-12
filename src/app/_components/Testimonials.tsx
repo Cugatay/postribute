@@ -19,7 +19,7 @@ export default function Testimonials() {
         },
         {
           quote:
-            "Postribute found thousands of engaged consumers for me. People came to my content and not only read it, but they also looked at my landing page and registered for my SaaS too. This is something I wouldn't achieve without working for months.",
+            "Postribute found thousands of engaged consumers for me. People came to my content and not only read it, but they also looked at my landing page and registered to my SaaS too. This is something I wouldn't achieve without working for months.",
           name: "Talha Girgin",
           // title: "Founder, SaaSPlatform",
         },

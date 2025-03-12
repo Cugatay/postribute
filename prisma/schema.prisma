@@ -53,6 +53,8 @@ model User {
   image         String?
   accounts      Account[]
   sessions      Session[]
+  Posts         Post[]
+  credit        Int       @default(50)
 }
 
 model VerificationToken {
@@ -61,4 +63,28 @@ model VerificationToken {
   expires    DateTime
 
   @@unique([identifier, token])
+}
+
+model Post {
+  id        String         @id @default(cuid())
+  title     String
+  link      String // @unique
+  imgUrl    String
+  status    String         @default("Under Review") // draft --- under review --- verified --- live --- finished
+  budget    Int
+  usage     Int            @default(0)
+  user      User           @relation(fields: [userId], references: [id])
+  userId    String
+  // views     String // JSON: {value: number, lastUpdated: new Date().getTime()}
+  // clicks    String // JSON: {value: number, lastUpdated: new Date().getTime()}
+  analytics PostAnalytic[]
+}
+
+model PostAnalytic {
+  id        Int      @id @default(autoincrement())
+  createdAt DateTime @default(now())
+  views     Int
+  clicks    Int
+  post      Post     @relation(fields: [postId], references: [id])
+  postId    String
 }

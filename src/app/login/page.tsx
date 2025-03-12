@@ -96,7 +96,7 @@ export default function LoginPage() {
 
           <Button
             variant="outline"
-            onClick={() => signIn("google")}
+            onClick={() => signIn("google", { redirectTo: "/dashboard" })}
             className="flex w-full items-center justify-center gap-2 rounded-xl border border-gray-200 py-6"
           >
             <Image

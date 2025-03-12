@@ -32,7 +32,8 @@ CREATE TABLE "User" (
     "email" TEXT,
     "emailVerified" DATETIME,
     "password" TEXT,
-    "image" TEXT
+    "image" TEXT,
+    "credit" INTEGER NOT NULL DEFAULT 50
 );
 
 -- CreateTable
@@ -40,6 +41,29 @@ CREATE TABLE "VerificationToken" (
     "identifier" TEXT NOT NULL,
     "token" TEXT NOT NULL,
     "expires" DATETIME NOT NULL
+);
+
+-- CreateTable
+CREATE TABLE "Post" (
+    "id" TEXT NOT NULL PRIMARY KEY,
+    "title" TEXT NOT NULL,
+    "link" TEXT NOT NULL,
+    "imgUrl" TEXT NOT NULL,
+    "status" TEXT NOT NULL DEFAULT 'Under Review',
+    "budget" INTEGER NOT NULL,
+    "usage" INTEGER NOT NULL DEFAULT 0,
+    "userId" TEXT NOT NULL,
+    CONSTRAINT "Post_userId_fkey" FOREIGN KEY ("userId") REFERENCES "User" ("id") ON DELETE RESTRICT ON UPDATE CASCADE
+);
+
+-- CreateTable
+CREATE TABLE "PostAnalytic" (
+    "id" INTEGER NOT NULL PRIMARY KEY AUTOINCREMENT,
+    "createdAt" DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    "views" INTEGER NOT NULL,
+    "clicks" INTEGER NOT NULL,
+    "postId" TEXT NOT NULL,
+    CONSTRAINT "PostAnalytic_postId_fkey" FOREIGN KEY ("postId") REFERENCES "Post" ("id") ON DELETE RESTRICT ON UPDATE CASCADE
 );
 
 -- CreateIndex

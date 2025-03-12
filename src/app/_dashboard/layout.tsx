@@ -1,9 +1,18 @@
 import Sidebar from "./_components/Sidebar";
 import DashboardHeader from "./_components/Header";
+import { Suspense } from "react";
+import { auth } from "@/server/auth";
+import { redirect } from "next/navigation";
 
-export default function DashboardLayout({
+export default async function DashboardLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
+  const session = await auth();
+
+  if (!session) {
+    redirect("/");
+  }
+
   return (
     <div className="bg-background flex min-h-screen">
       <Sidebar />
@@ -11,7 +20,9 @@ export default function DashboardLayout({
       <div className="flex flex-1 flex-col">
         <DashboardHeader />
 
-        {children}
+        <main className="flex-1 overflow-auto p-3 lg:p-6">
+          <Suspense>{children}</Suspense>
+        </main>
       </div>
     </div>
   );
