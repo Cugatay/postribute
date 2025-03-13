@@ -15,6 +15,9 @@ export const pageRouter = createTRPCRouter({
           },
         },
       },
+      orderBy: {
+        createdAt: "desc",
+      },
     });
 
     return posts;

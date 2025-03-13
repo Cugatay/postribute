@@ -72,7 +72,7 @@ export const postRouter = createTRPCRouter({
           throw new TRPCError({
             code: "BAD_REQUEST",
             cause:
-              "Your remaining credit is insufficient for the budget you set",
+              "Your remaining credit is insufficient for the budget you set.",
           });
         }
 

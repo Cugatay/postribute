@@ -9,11 +9,12 @@ export default async function getSiteData(url: string) {
   // Get the values of the meta tags
   const title =
     doc.querySelector('meta[property="og:title"]')?.getAttribute("content") ??
+    doc.querySelector('meta[name="og:title"]')?.getAttribute("content") ??
     doc.querySelector("title")?.textContent;
 
-  const image = doc
-    .querySelector('meta[property="og:image"]')
-    ?.getAttribute("content");
+  const image =
+    doc.querySelector('meta[property="og:image"]')?.getAttribute("content") ??
+    doc.querySelector('meta[name="og:image"]')?.getAttribute("content");
 
   return {
     title,

@@ -6,14 +6,12 @@ import { Button } from "@/components/ui/button";
 import { useSession } from "next-auth/react";
 import Link from "next/link";
 import { apiReact } from "@/trpc/react";
+import UserNav from "./UserNav";
 
 export default function DashboardHeader() {
-  const { data: session } = useSession();
-  const { data: credit } = apiReact.user.getCredits.useQuery();
-
   return (
-    <header className="flex h-16 items-center justify-between border-b px-6">
-      <div className="flex items-center gap-4 md:hidden">
+    <header className="flex h-16 items-center justify-between border-b px-2 lg:px-6">
+      <div className="flex items-center md:hidden">
         <Button variant="ghost" size="icon">
           <Menu className="h-5 w-5" />
         </Button>
@@ -33,20 +31,22 @@ export default function DashboardHeader() {
         </div>
       </div>
 
-      <div className="flex items-center gap-2">
-        <div className="text-right">
-          <p className="text-sm font-semibold">
-            {session?.user.name ?? session?.user.email}
-          </p>
-          <p className="text-muted-foreground text-xs font-medium">
-            Credit: ${credit}
-          </p>
-        </div>
+      <UserNav />
 
-        <div className="bg-primary flex h-8 w-8 items-center justify-center rounded-full text-sm text-white">
-          {(session?.user.name ?? session?.user.email ?? "")[0]}
-        </div>
-      </div>
+      {/* <div className="flex items-center gap-2"> */}
+      {/*   <div className="text-right"> */}
+      {/*     <p className="text-sm font-semibold"> */}
+      {/*       {session?.user.name ?? session?.user.email} */}
+      {/*     </p> */}
+      {/*     <p className="text-muted-foreground text-xs font-medium"> */}
+      {/*       Credit: ${credit ?? "..."} */}
+      {/*     </p> */}
+      {/*   </div> */}
+      {/**/}
+      {/*   <div className="bg-primary flex h-8 w-8 items-center justify-center rounded-full text-sm text-white"> */}
+      {/*     {(session?.user.name ?? session?.user.email ?? "")[0]} */}
+      {/*   </div> */}
+      {/* </div> */}
     </header>
   );
 }

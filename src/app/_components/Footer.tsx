@@ -1,37 +1,91 @@
-import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
+"use client";
+
+import { cn } from "@/lib/utils";
+import { apiReact } from "@/trpc/react";
+import { CircleCheck, Send } from "lucide-react";
 import Link from "next/link";
+import { useEffect, useMemo, useRef, useState } from "react";
+import { z } from "zod";
+import validator from "validator";
+
+const emailSchema = z.string().refine(validator.isEmail);
 
 export default function Footer() {
+  const { mutate, isSuccess, isPending } =
+    apiReact.user.subscribeToNewsletter.useMutation();
+  const [email, setEmail] = useState("");
+
+  const isButtonValid = useMemo(
+    () => !isPending && emailSchema.safeParse(email).success,
+    [email, isPending],
+  );
+
+  useEffect(() => {
+    if (!isSuccess) return;
+
+    setEmail("");
+  }, [isSuccess]);
+
   return (
     <footer className="mt-48 border-t py-12">
-      <div className="container">
-        <div className="grid items-center gap-8 md:grid-cols-2">
-          <div>
-            <Link href="/" className="flex items-center">
-              <span className="text-xl font-bold text-blue-600">
-                Postribute
-              </span>
-            </Link>
-            <p className="text-muted-foreground mt-2 text-sm">
-              © {new Date().getFullYear()} Postribute. All rights reserved.
-            </p>
-          </div>
-          <div className="space-y-4">
-            <h3 className="font-medium">Get Best Practices</h3>
-            <div className="flex gap-2">
-              <Input
-                type="email"
-                placeholder="Enter your email"
-                className="max-w-sm"
+      <div className="container flex items-center justify-between">
+        <div>
+          <Link href="/" className="flex items-center">
+            <span className="text-xl font-bold text-blue-600">Postribute</span>
+          </Link>
+          <p className="text-muted-foreground mt-2 text-sm">
+            © {new Date().getFullYear()} Postribute. All rights reserved.
+          </p>
+        </div>
+        {/* <Link href="/" className="flex items-center"> */}
+        {/*   <button className="bg-primary rounded-lg px-4 py-2 font-semibold text-white"> */}
+        {/*     Get Started */}
+        {/*   </button> */}
+        {/* </Link> */}
+
+        <div>
+          <p className="font-medium">Get Best Practices</p>
+
+          <div className="relative mt-6 flex h-max w-max items-center">
+            <input
+              type="email"
+              placeholder="Enter your email"
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
+              onKeyDown={(e) => {
+                if (e.key === "Enter") {
+                  mutate({ email });
+                }
+              }}
+              className="bg-primary/20 placeholder:text-muted-foreground h-12 w-80 rounded-lg px-4 text-sm focus:outline-none"
+            />
+
+            <div className="absolute right-4 flex items-center justify-center">
+              <button
+                disabled={!isButtonValid}
+                onClick={() => mutate({ email })}
+                className="transition-opacity disabled:opacity-50"
+              >
+                <Send
+                  className={cn(
+                    "text-primary h-4 w-4 transition-opacity",
+                    isSuccess && !email.length && "opacity-0",
+                  )}
+                />
+              </button>
+              <CircleCheck
+                className={cn(
+                  "text-primary absolute h-5 w-5 transition-opacity",
+                  (!isSuccess || email.length) && "opacity-0",
+                )}
               />
-              <Button>Subscribe</Button>
             </div>
-            <p className="text-muted-foreground text-sm">
-              Get the best advice to deliver your content via joining our
-              newsletter.
-            </p>
           </div>
+
+          <p className="text-muted-foreground mt-5 max-w-80 text-sm">
+            Get the best advice to deliver your content via joining our
+            newsletter.
+          </p>
         </div>
       </div>
     </footer>

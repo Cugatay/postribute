@@ -56,13 +56,17 @@ export default function PostPage() {
     <Card className="flex-1">
       <CardHeader className="flex flex-col items-stretch space-y-0 border-b p-0 sm:flex-row">
         <div className="flex flex-1 items-center p-4">
-          <img
-            src={post.imgUrl}
-            alt={post.title}
-            className="h-full w-28 rounded-md object-cover"
-          />
+          {post.imgUrl ? (
+            <img
+              src={post.imgUrl}
+              alt={post.title}
+              className="h-full w-28 rounded-md object-cover"
+            />
+          ) : (
+            <div className="h-full w-28 rounded-md bg-gray-400 object-cover" />
+          )}
 
-          <div className="ml-2">
+          <div className="ml-4">
             <CardTitle>{post.title}</CardTitle>
             <div className="text-muted-foreground mt-3 flex flex-wrap gap-4 text-sm">
               <div className="flex items-center gap-1">

@@ -1,19 +1,8 @@
-import { Button } from "@/components/ui/button";
-import { Badge } from "@/components/ui/badge";
-import { Eye, MousePointerClick, Users } from "lucide-react";
-import { Dialog, DialogTrigger } from "@/components/ui/dialog";
-import CreatePost from "./create-post";
+import { Eye, MousePointerClick } from "lucide-react";
 import { api } from "@/trpc/server";
 import Link from "next/link";
 import PostBadge from "@/components/PostBadge";
-
-// <Badge className="bg-blue-100 text-blue-800 hover:bg-blue-100">
-//    Scheduled
-//  </Badge>
-//
-// <Badge className="bg-amber-100 text-amber-800 hover:bg-amber-100">
-//  Draft
-// </Badge>
+import CreatePostButton from "./create-post/CreatePostButton";
 
 export default async function Posts() {
   const posts = await api.page.getDashboard();
@@ -21,17 +10,8 @@ export default async function Posts() {
   return (
     <>
       <div className="amt-8 flex items-center justify-between">
-        {/* <h1 className="text-2xl font-bold tracking-tight">Recent Posts</h1> */}
         <h1 className="text-2xl font-bold tracking-tight">Your Posts</h1>
-        <Dialog>
-          <DialogTrigger asChild>
-            <Button className="bg-blue-600 hover:bg-blue-700">
-              Create New Post
-            </Button>
-          </DialogTrigger>
-
-          <CreatePost />
-        </Dialog>
+        <CreatePostButton />
       </div>
 
       <div className="mt-4 space-y-4">
@@ -55,21 +35,25 @@ export default async function Posts() {
             <Link
               href={`/dashboard/post/?pid=${post.id}`}
               key={idx}
-              className="relative flex justify-between rounded-lg border p-3 shadow-sm lg:h-28 lg:p-4"
+              className="relative flex justify-between rounded-lg border p-3 shadow-sm sm:h-28 sm:p-4"
             >
-              <div className="items-center lg:flex">
-                <img
-                  src={post.imgUrl}
-                  alt={post.title}
-                  className="aspect-video w-full rounded-md object-cover lg:aspect-auto lg:h-full lg:w-28"
-                />
+              <div className="items-center sm:flex">
+                {post.imgUrl ? (
+                  <img
+                    src={post.imgUrl}
+                    alt={post.title}
+                    className="aspect-video w-full rounded-md object-cover sm:aspect-auto sm:h-full sm:w-28"
+                  />
+                ) : (
+                  <div className="aspect-video w-full rounded-md bg-gray-400 object-cover sm:aspect-auto sm:h-full sm:w-28" />
+                )}
 
-                <div className="mt-2 lg:ml-4 lg:mt-0">
-                  <h2 className="text-center text-lg font-semibold lg:text-start lg:text-xl">
+                <div className="mt-2 sm:ml-4 sm:mt-0">
+                  <h2 className="text-center text-lg font-semibold sm:text-start sm:text-xl">
                     {post.title}
                   </h2>
 
-                  <div className="text-muted-foreground mt-3 flex flex-wrap justify-center gap-4 text-sm lg:justify-start">
+                  <div className="text-muted-foreground mt-3 flex flex-wrap justify-center gap-4 text-sm sm:justify-start">
                     <div className="flex items-center gap-1">
                       <Eye className="h-4 w-4" />
                       <span>{total.views.toLocaleString()} views</span>
@@ -82,7 +66,7 @@ export default async function Posts() {
                 </div>
               </div>
 
-              <div className="absolute right-0 top-0 flex h-max flex-col items-end justify-between lg:relative">
+              <div className="absolute right-2 top-2 flex h-max flex-col items-end justify-between sm:relative lg:right-0 lg:top-0">
                 <PostBadge status={post.status} />
 
                 {/* <Badge className="h-max rounded-lg bg-green-100 text-green-800 shadow-none hover:bg-green-100"> */}

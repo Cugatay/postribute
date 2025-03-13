@@ -9,11 +9,15 @@ interface IProps {
 export default function RefinePost({ title, imgUrl, setTitle }: IProps) {
   return (
     <div className="flex flex-col items-center">
-      <img
-        src={imgUrl}
-        alt={title}
-        className="w-full rounded-2xl object-cover"
-      />
+      {imgUrl ? (
+        <img
+          src={imgUrl}
+          alt={title}
+          className="w-full rounded-2xl object-cover"
+        />
+      ) : (
+        <div className="aspect-video w-full rounded-xl bg-gray-400" />
+      )}
 
       <div className="relative mt-4 flex w-full items-center">
         <div

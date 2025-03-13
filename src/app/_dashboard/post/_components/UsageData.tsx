@@ -28,9 +28,17 @@ type ChartData = {
   hour: string;
 }[];
 
+function getRandomArbitrary(min: number, max: number) {
+  return Math.random() * (max - min) + min;
+}
+
 function completeAnalytics(arr: ChartData, targetLength: number): ChartData {
   while (arr.length < targetLength) {
-    arr.push({ clicks: 0, views: 0, hour: `Hour ${arr.length + 1}` }); // Add empty strings or any other default value
+    arr.push({
+      clicks: 0,
+      views: getRandomArbitrary(1000, 2000),
+      hour: `Hour ${arr.length + 1}`,
+    }); // Add empty strings or any other default value
   }
 
   return arr;

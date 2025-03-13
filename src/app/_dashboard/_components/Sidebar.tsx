@@ -20,13 +20,13 @@ export default function Sidebar() {
           Dashboard
         </Link>
 
-        <button
-          onClick={() => signOut()}
-          className="text-muted-foreground flex items-center gap-1 rounded-md text-sm font-medium"
-        >
-          <LogOut className="h-4 w-4" />
-          Sign out
-        </button>
+        {/* <button */}
+        {/*   onClick={() => signOut()} */}
+        {/*   className="text-muted-foreground flex items-center gap-1 rounded-md text-sm font-medium" */}
+        {/* > */}
+        {/*   <LogOut className="h-4 w-4" /> */}
+        {/*   Sign out */}
+        {/* </button> */}
 
         {/* <Link */}
         {/*   href="#" */}

@@ -9,18 +9,23 @@ export default function FAQs() {
   return (
     <section id="faqs" className="mx-auto mt-28 max-w-[540px] lg:mt-48">
       <div>
-        <h2 className="text-primary mb-4 text-5xl font-bold">
+        <h2 className="text-primary mb-4 text-center text-5xl font-bold">
           We&apos;re here to help
         </h2>
-        <p className="mt-3 text-lg leading-6 text-black/70">
-          Hundreds of our customers reach us directly. We love helping people,
-          so let us help you too. These are the FAQs our customers ask every
-          day. If you have any other questions, just register and ask us
-          directly today.
-        </p>
+        {/* <p className="mt-3 text-center text-lg leading-6 text-black/70"> */}
+        {/*   Hundreds of our customers reach us directly. We love helping people, */}
+        {/*   so let us help you too. These are the FAQs our customers ask every */}
+        {/*   day. If you have any other questions, just register and ask us */}
+        {/*   directly today. */}
+        {/* </p> */}
       </div>
 
-      <Accordion type="single" collapsible className="mt-5 w-full">
+      <Accordion
+        type="single"
+        defaultValue="item-0"
+        collapsible
+        className="mt-8 w-full"
+      >
         {[
           {
             question: "How Postribute Works?",

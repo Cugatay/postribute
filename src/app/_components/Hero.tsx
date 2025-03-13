@@ -31,11 +31,11 @@ export default function Hero() {
                     size="lg"
                     className="bg-blue-600 py-6 text-base hover:bg-blue-700"
                   >
-                    Get Me Noticed
+                    Get Noticed for Free
                   </Button>
                 </Link>
 
-                <p className="absolute -bottom-7">It&apos;s Free!</p>
+                {/* <p className="absolute -bottom-7">It&apos;s Free!</p> */}
               </div>
               <p className="text-sm font-medium">
                 1,000+ content like yours <br className="hidden lg:flex" />
@@ -46,7 +46,8 @@ export default function Hero() {
         </div>
         <div className="flex justify-center lg:justify-end">
           <Image
-            src="/placeholder.jpg"
+            // src="/placeholder.jpg"
+            src="/hero-mockup.jpg"
             alt="Postribute illustration"
             width={540}
             height={376}

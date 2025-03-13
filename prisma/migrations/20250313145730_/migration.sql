@@ -44,6 +44,17 @@ CREATE TABLE "VerificationToken" (
 );
 
 -- CreateTable
+CREATE TABLE "Address" (
+    "id" TEXT NOT NULL PRIMARY KEY,
+    "address" TEXT NOT NULL,
+    "addressName" TEXT NOT NULL,
+    "userName" TEXT NOT NULL,
+    "phone" TEXT NOT NULL,
+    "userId" TEXT NOT NULL,
+    CONSTRAINT "Address_userId_fkey" FOREIGN KEY ("userId") REFERENCES "User" ("id") ON DELETE RESTRICT ON UPDATE CASCADE
+);
+
+-- CreateTable
 CREATE TABLE "Post" (
     "id" TEXT NOT NULL PRIMARY KEY,
     "title" TEXT NOT NULL,
@@ -53,6 +64,7 @@ CREATE TABLE "Post" (
     "budget" INTEGER NOT NULL,
     "usage" INTEGER NOT NULL DEFAULT 0,
     "userId" TEXT NOT NULL,
+    "createdAt" DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
     CONSTRAINT "Post_userId_fkey" FOREIGN KEY ("userId") REFERENCES "User" ("id") ON DELETE RESTRICT ON UPDATE CASCADE
 );
 
@@ -64,6 +76,11 @@ CREATE TABLE "PostAnalytic" (
     "clicks" INTEGER NOT NULL,
     "postId" TEXT NOT NULL,
     CONSTRAINT "PostAnalytic_postId_fkey" FOREIGN KEY ("postId") REFERENCES "Post" ("id") ON DELETE RESTRICT ON UPDATE CASCADE
+);
+
+-- CreateTable
+CREATE TABLE "NewsletterMail" (
+    "email" TEXT NOT NULL PRIMARY KEY
 );
 
 -- CreateIndex
@@ -80,3 +97,6 @@ CREATE UNIQUE INDEX "VerificationToken_token_key" ON "VerificationToken"("token"
 
 -- CreateIndex
 CREATE UNIQUE INDEX "VerificationToken_identifier_token_key" ON "VerificationToken"("identifier", "token");
+
+-- CreateIndex
+CREATE UNIQUE INDEX "Address_addressName_key" ON "Address"("addressName");
