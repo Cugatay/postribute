@@ -4,14 +4,14 @@ import Link from "next/link";
 export default function CallToAction() {
   return (
     <section className="mt-28 lg:mt-48">
-      <div className="container max-w-3xl text-center">
-        <h2 className="text-primary text-4xl font-bold md:text-5xl">
+      <div className="mx-auto max-w-3xl text-center">
+        <h2 className="text-primary text-3xl font-bold md:text-5xl">
           Never deal with finding <br />
           an audience again
         </h2>
         <p className="text-muted-foreground mt-5 text-lg">
           We automated every step for delivering your content to tens of
-          thousands of people. <br />
+          thousands of people. <br className="hidden lg:flex" />
           With Postribute, focus only on creating value, we&apos;ll deliver it
           for you.
         </p>

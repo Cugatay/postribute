@@ -12,7 +12,7 @@ export default function LandingPage() {
     <div className="flex min-h-screen flex-col">
       <Header />
 
-      <main className="mx-auto max-w-7xl flex-1">
+      <main className="mx-auto w-full max-w-7xl flex-1">
         <Hero />
 
         <FeatureOne />

@@ -27,10 +27,13 @@ export default function Footer() {
   }, [isSuccess]);
 
   return (
-    <footer className="mt-48 border-t py-12">
-      <div className="container flex items-center justify-between">
-        <div>
-          <Link href="/" className="flex items-center">
+    <footer className="mt-24 border-t py-6 md:mt-48 lg:py-12">
+      <div className="container flex flex-col-reverse items-end justify-between md:flex-row">
+        <div className="mt-8">
+          <Link
+            href="/"
+            className="flex items-center justify-center md:justify-start"
+          >
             <span className="text-xl font-bold text-blue-600">Postribute</span>
           </Link>
           <p className="text-muted-foreground mt-2 text-sm">
@@ -43,10 +46,12 @@ export default function Footer() {
         {/*   </button> */}
         {/* </Link> */}
 
-        <div>
-          <p className="font-medium">Get Best Practices</p>
+        <div className="">
+          <p className="text-center font-medium md:text-start">
+            Get Best Practices
+          </p>
 
-          <div className="relative mt-6 flex h-max w-max items-center">
+          <div className="relative mt-3 flex h-max w-max items-center md:mt-6">
             <input
               type="email"
               placeholder="Enter your email"
@@ -82,7 +87,7 @@ export default function Footer() {
             </div>
           </div>
 
-          <p className="text-muted-foreground mt-5 max-w-80 text-sm">
+          <p className="text-muted-foreground mt-2 max-w-80 text-center text-sm md:mt-5 md:text-start">
             Get the best advice to deliver your content via joining our
             newsletter.
           </p>

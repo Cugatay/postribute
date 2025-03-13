@@ -9,7 +9,7 @@ export default function FAQs() {
   return (
     <section id="faqs" className="mx-auto mt-28 max-w-[540px] lg:mt-48">
       <div>
-        <h2 className="text-primary mb-4 text-center text-5xl font-bold">
+        <h2 className="text-primary mb-4 text-center text-3xl font-bold md:text-4xl lg:text-5xl">
           We&apos;re here to help
         </h2>
         {/* <p className="mt-3 text-center text-lg leading-6 text-black/70"> */}

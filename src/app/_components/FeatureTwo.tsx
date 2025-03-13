@@ -4,7 +4,7 @@ import Image from "next/image";
 export default function FeatureTwo() {
   return (
     <section className="mt-28 lg:mt-48">
-      <div className="grid items-center gap-8 md:grid-cols-2">
+      <div className="flex flex-col-reverse items-center justify-between gap-8 lg:flex-row">
         <div className="flex justify-center lg:justify-start">
           <Image
             src="/feature-2-image.jpg"
@@ -16,15 +16,16 @@ export default function FeatureTwo() {
         </div>
 
         <div className="space-y-4">
-          <h2 className="text-primary text-2xl font-bold tracking-tight md:text-4xl">
-            Communicate easily with all the consumers we found for you
+          <h2 className="text-primary text-center text-3xl font-bold tracking-tight md:text-4xl lg:text-start">
+            Communicate easily with the <br className="hidden md:flex" />{" "}
+            consumers we found for you
           </h2>
-          <p className="text-muted-foreground max-w-[560px] text-lg">
+          <p className="text-muted-foreground mx-auto max-w-[560px] text-center text-lg lg:mx-0 lg:text-start">
             Not only reach consumers automatically, but read their messages from
             50+ platforms only using Postribute. Answer and react to them easily
             with one click.
           </p>
-          <ul className="space-y-3">
+          <ul className="mx-auto space-y-3 md:w-max lg:mx-0">
             {[
               "Don't miss anything, see every reaction and comment",
               "No need to be distracted, stay only in Postribute",
