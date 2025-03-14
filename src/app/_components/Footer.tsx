@@ -28,7 +28,7 @@ export default function Footer() {
 
   return (
     <footer className="mt-24 border-t py-6 md:mt-48 lg:py-12">
-      <div className="container flex flex-col-reverse items-end justify-between md:flex-row">
+      <div className="container flex flex-col-reverse items-center justify-between md:flex-row md:items-end">
         <div className="mt-8">
           <Link
             href="/"

@@ -12,9 +12,9 @@ export default function DashboardHeader() {
   return (
     <header className="flex h-16 items-center justify-between border-b px-2 lg:px-6">
       <div className="flex items-center md:hidden">
-        <Button variant="ghost" size="icon">
-          <Menu className="h-5 w-5" />
-        </Button>
+        {/* <Button variant="ghost" size="icon"> */}
+        {/*   <Menu className="h-5 w-5" /> */}
+        {/* </Button> */}
         <Link href="/dashboard" className="text-xl font-bold text-blue-600">
           Postribute
         </Link>

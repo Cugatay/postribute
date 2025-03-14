@@ -8,7 +8,7 @@ export default function Header() {
   const { data: session } = useSession();
 
   return (
-    <header className="bg-background/95 supports-[backdrop-filter]:bg-background/60 sticky top-0 z-50 w-full border-b backdrop-blur">
+    <header className="bg-background/95 supports-[backdrop-filter]:bg-background/60 sticky top-0 z-50 -ml-3 w-screen border-b backdrop-blur lg:ml-0">
       <div className="container flex h-16 items-center justify-between">
         <Link href="/" className="flex items-center">
           <span className="text-xl font-bold text-blue-600">Postribute</span>
@@ -30,12 +30,12 @@ export default function Header() {
 
         {session ? (
           <div className="flex items-center">
-            {/* <Link */}
-            {/*   href="/dashboard" */}
-            {/*   className="text-primary mr-3 text-sm font-semibold" */}
-            {/* > */}
-            {/*   Dashboard */}
-            {/* </Link> */}
+            <Link
+              href="/dashboard"
+              className="text-primary mr-3 text-sm font-semibold"
+            >
+              Dashboard
+            </Link>
             <div className="bg-primary flex h-8 w-8 items-center justify-center rounded-full text-white">
               {(session.user.name ?? session.user.email ?? "U")[0]}
             </div>

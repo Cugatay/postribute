@@ -1,9 +1,12 @@
+import GoogleTrack from "@/components/GoogleTrack";
 import { Button } from "@/components/ui/button";
 import Link from "next/link";
 
 export default function CallToAction() {
   return (
     <section className="mt-28 lg:mt-48">
+      <GoogleTrack eventName="cta-enter" />
+
       <div className="mx-auto max-w-3xl text-center">
         <h2 className="text-primary text-3xl font-bold md:text-5xl">
           Never deal with finding <br />

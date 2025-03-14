@@ -1,9 +1,11 @@
+import GoogleTrack from "@/components/GoogleTrack";
 import { CheckCircle2 } from "lucide-react";
 import Image from "next/image";
 
 export default function FeatureTwo() {
   return (
     <section className="mt-28 lg:mt-48">
+      <GoogleTrack eventName="feat-2-enter" />
       <div className="flex flex-col-reverse items-center justify-between gap-8 lg:flex-row">
         <div className="flex justify-center lg:justify-start">
           <Image

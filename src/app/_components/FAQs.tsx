@@ -1,3 +1,4 @@
+import GoogleTrack from "@/components/GoogleTrack";
 import {
   Accordion,
   AccordionContent,
@@ -8,6 +9,8 @@ import {
 export default function FAQs() {
   return (
     <section id="faqs" className="mx-auto mt-28 max-w-[540px] lg:mt-48">
+      <GoogleTrack eventName="faq-enter" />
+
       <div>
         <h2 className="text-primary mb-4 text-center text-3xl font-bold md:text-4xl lg:text-5xl">
           We&apos;re here to help

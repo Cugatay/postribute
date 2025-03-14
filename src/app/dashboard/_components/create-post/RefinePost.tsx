@@ -1,3 +1,4 @@
+import GoogleTrack from "@/components/GoogleTrack";
 import { cn } from "@/lib/utils";
 
 interface IProps {
@@ -9,6 +10,8 @@ interface IProps {
 export default function RefinePost({ title, imgUrl, setTitle }: IProps) {
   return (
     <div className="flex flex-col items-center">
+      <GoogleTrack eventName="create-post-2" />
+
       {imgUrl ? (
         <img
           src={imgUrl}

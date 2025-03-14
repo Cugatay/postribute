@@ -46,7 +46,6 @@
     ".next/types/**/*.ts"
   ],
   "exclude": [
-    "node_modules",
-    "public/pbAnalytics.js"
+    "node_modules"
   ]
 }

@@ -16,7 +16,7 @@ export default async function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" className={`${GeistSans.variable} px-3 lg:px-0`}>
+    <html lang="en" className={`${GeistSans.variable}`}>
       <body>
         <SessionProvider>
           <TRPCReactProvider>{children}</TRPCReactProvider>

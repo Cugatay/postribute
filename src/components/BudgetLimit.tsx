@@ -1,6 +1,7 @@
 import { useState, useRef, useEffect } from "react";
 import { Eye, MousePointerClick } from "lucide-react";
 import { apiReact } from "@/trpc/react";
+import GoogleTrack from "./GoogleTrack";
 
 interface IProps {
   budgetValue: string;
@@ -25,6 +26,8 @@ export default function BudgetLimit({ budgetValue, setBudgetValue }: IProps) {
 
   return (
     <div className="flex flex-col items-center">
+      <GoogleTrack eventName="create-post-4" />
+
       <div
         className="flex w-full cursor-text items-center justify-center text-5xl font-bold"
         onClick={() => inputRef.current?.focus()}

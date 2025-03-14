@@ -7,12 +7,13 @@ import {
   publicProcedure,
 } from "@/server/api/trpc";
 import { TRPCError } from "@trpc/server";
+import validator from "validator";
 
 export const authRouter = createTRPCRouter({
   signUpWithCredentials: publicProcedure
     .input(
       z.object({
-        email: z.string(),
+        email: z.string().refine(validator.isEmail),
         name: z.string().min(4),
         password: z.string().min(8),
       }),

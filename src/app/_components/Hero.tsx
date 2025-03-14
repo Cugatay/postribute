@@ -1,3 +1,4 @@
+import GoogleTrack from "@/components/GoogleTrack";
 import { Button } from "@/components/ui/button";
 import { BarChart2, Search, Users } from "lucide-react";
 import Image from "next/image";
@@ -6,6 +7,7 @@ import Link from "next/link";
 export default function Hero() {
   return (
     <section className="flex flex-col justify-between pt-12 lg:h-[85vh] lg:max-h-[800px] lg:pt-16">
+      <GoogleTrack eventName="hero-enter" />
       <div className="grid flex-1 items-center gap-8 lg:grid-cols-2">
         <div className="flex flex-col items-center space-y-4 lg:items-start lg:space-y-6">
           <h1 className="text-center text-4xl font-medium tracking-tight md:text-6xl lg:text-start">

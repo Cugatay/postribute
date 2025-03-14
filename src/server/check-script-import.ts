@@ -8,7 +8,7 @@ export default async function isScriptIncluded(url: string) {
 
   // Look for the script in both <head> and <body>
   const script = doc.querySelector(
-    `script[async][src="${env.NODE_ENV === "production" ? "https://postribute.com" : "http://localhost:3000"}/pbanalytics.js"]`,
+    `script[async][src="${env.NODE_ENV === "production" ? "https://postribute.com" : "http://localhost:3000"}/api/analytics/script.js"]`,
   );
 
   return !!script; // Convert to boolean

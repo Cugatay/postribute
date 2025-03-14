@@ -9,7 +9,7 @@ import Footer from "./_components/Footer";
 
 export default function LandingPage() {
   return (
-    <div className="flex min-h-screen flex-col">
+    <div className="flex min-h-screen flex-col px-3 lg:px-0">
       <Header />
 
       <main className="mx-auto w-full max-w-7xl flex-1">

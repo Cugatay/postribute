@@ -7,6 +7,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { useRef, useState } from "react";
 import { signIn /* useSession */ } from "next-auth/react";
+import GoogleTrack from "@/components/GoogleTrack";
 
 export default function LoginPage() {
   const emailRef = useRef<HTMLInputElement>(null);
@@ -18,6 +19,8 @@ export default function LoginPage() {
 
   return (
     <div className="flex min-h-screen w-full">
+      <GoogleTrack eventName="login-entered" />
+
       <div className="flex w-full flex-col justify-center px-4 lg:w-1/2 lg:px-12">
         <div className="mx-auto w-full max-w-md">
           <div className="mb-6">

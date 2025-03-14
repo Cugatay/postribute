@@ -1,8 +1,14 @@
-export default function WaitlistDashboard() {
+import Posts from "./_components/Posts";
+import BuyCredit from "./_components/buy-credit";
+import CreatePost from "./_components/create-post";
+
+export default function DashboardPage() {
   return (
-    <div className="flex h-screen w-screen items-center justify-center text-xl">
-      You&apos;re not verified yet. Please wait until we verify your advertiser
-      account
+    <div>
+      <Posts />
+
+      <BuyCredit />
+      <CreatePost />
     </div>
   );
 }

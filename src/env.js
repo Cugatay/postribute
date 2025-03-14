@@ -31,6 +31,7 @@ export const env = createEnv({
    */
   client: {
     // NEXT_PUBLIC_CLIENTVAR: z.string(),
+    NEXT_PUBLIC_GOOGLE_ANALYTICS_ID: z.string(),
   },
 
   /**
@@ -49,6 +50,9 @@ export const env = createEnv({
     PAYTR_MERCHANT_ID: process.env.PAYTR_MERCHANT_ID,
     PAYTR_MERCHANT_KEY: process.env.PAYTR_MERCHANT_KEY,
     PAYTR_MERCHANT_SALT: process.env.PAYTR_MERCHANT_SALT,
+
+    NEXT_PUBLIC_GOOGLE_ANALYTICS_ID:
+      process.env.NEXT_PUBLIC_GOOGLE_ANALYTICS_ID,
 
     NODE_ENV: process.env.NODE_ENV,
   },

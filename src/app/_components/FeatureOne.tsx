@@ -1,8 +1,10 @@
+import GoogleTrack from "@/components/GoogleTrack";
 import Image from "next/image";
 
 export default function FeatureOne() {
   return (
     <section className="mt-28 lg:mt-48">
+      <GoogleTrack eventName="feat-1-enter" />
       <div className="grid items-center gap-8 lg:grid-cols-2">
         <div className="space-y-4">
           <h2 className="text-primary text-center text-3xl font-bold tracking-tight md:text-4xl lg:text-start">

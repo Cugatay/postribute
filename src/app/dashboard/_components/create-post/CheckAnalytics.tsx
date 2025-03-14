@@ -1,9 +1,9 @@
-import { cn } from "@/lib/utils";
+import GoogleTrack from "@/components/GoogleTrack";
 import { Clipboard, ClipboardCheck } from "lucide-react";
 import { useEffect, useState } from "react";
 
 const copyText =
-  '<script async src="https://postribute.com/pbanalytics.js"></script>';
+  '<script async src="https://postribute.com/api/analytics/script.js"></script>';
 
 export default function CheckAnalytics() {
   const [copied, setCopied] = useState(false);
@@ -26,10 +26,12 @@ export default function CheckAnalytics() {
         await navigator.clipboard.writeText(copyText);
         setCopied(true);
       }}
-      className="relative w-full rounded-xl border p-4 text-start"
+      className="relative w-full break-all rounded-xl border p-4 text-start"
     >
+      <GoogleTrack eventName="create-post-3" />
+
       {copyText}
-      <div className="absolute right-3 top-3 flex items-center">
+      <div className="bg-muted absolute right-2 top-2 flex items-center rounded-md p-1">
         {copied ? (
           <>
             <ClipboardCheck className="h-4 w-4" />

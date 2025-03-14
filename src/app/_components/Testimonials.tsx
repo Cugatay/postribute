@@ -1,8 +1,11 @@
+import GoogleTrack from "@/components/GoogleTrack";
 import Image from "next/image";
 
 export default function Testimonials() {
   return (
     <section id="testimonials" className="mt-28 w-full lg:mt-48">
+      <GoogleTrack eventName="testimonials-enter" />
+
       <h2 className="text-primary mb-8 text-center text-3xl font-bold tracking-tight md:text-4xl lg:hidden">
         Users Love Us
       </h2>

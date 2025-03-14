@@ -45,7 +45,7 @@ export default function CreatePost() {
       open={isCreatePostModalOpen}
       onOpenChange={(open) => setIsCreatePostModalOpen(open)}
     >
-      <DialogContent className="outline-none sm:max-w-[425px]">
+      <DialogContent className="w-[calc(100vw-16px)] rounded-lg outline-none sm:max-w-[425px]">
         <DialogHeader>
           <DialogTitle className="text-center text-xl">
             {step !== 4 ? "Create New Post" : "Choose Your Budget"}
@@ -73,9 +73,10 @@ export default function CreatePost() {
                       more about Open Graph from{" "}
                       <a
                         className="text-primary"
+                        target="_blank"
                         href="https://ahrefs.com/blog/open-graph-meta-tags/"
                       >
-                        here
+                        here.
                       </a>
                     </div>,
                   );

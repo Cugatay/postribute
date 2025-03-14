@@ -6,7 +6,7 @@ import Link from "next/link";
 
 export default function Sidebar() {
   return (
-    <div className="bg-background hidden w-64 flex-col border-r p-4 md:flex">
+    <div className="bg-background hidden w-64 flex-col border-r p-4 lg:flex">
       <Link href="/dashboard" className="w-max text-xl font-bold text-blue-600">
         Postribute
       </Link>

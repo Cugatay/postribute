@@ -16,7 +16,7 @@ export default async function Posts() {
 
       <div className="mt-4 space-y-4">
         {posts.length === 0 && (
-          <p className="text-muted-foreground mt-12 text-center text-lg">
+          <p className="text-muted-foreground mt-6 text-center text-lg lg:mt-12">
             You don&apos;t have any post yet. Create one to get started!
           </p>
         )}

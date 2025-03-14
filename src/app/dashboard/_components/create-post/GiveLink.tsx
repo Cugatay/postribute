@@ -1,3 +1,4 @@
+import GoogleTrack from "@/components/GoogleTrack";
 import { cn } from "@/lib/utils";
 import { LinkIcon } from "lucide-react";
 
@@ -9,6 +10,8 @@ interface IProps {
 export default function GiveLink({ link, setLink }: IProps) {
   return (
     <div>
+      <GoogleTrack eventName="create-post-1" />
+
       <div className="relative flex items-center">
         <div
           className={cn(

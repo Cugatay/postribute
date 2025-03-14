@@ -7,9 +7,9 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { useRef, useState } from "react";
 import { apiReact } from "@/trpc/react";
-import { signIn, useSession } from "next-auth/react";
-import { type TRPCError } from "@trpc/server";
+import { signIn } from "next-auth/react";
 import { TRPCClientError } from "@trpc/client";
+import GoogleTrack from "@/components/GoogleTrack";
 
 export default function RegisterPage() {
   const { mutateAsync: register } =
@@ -23,6 +23,8 @@ export default function RegisterPage() {
 
   return (
     <div className="flex min-h-screen w-full">
+      <GoogleTrack eventName="register-entered" />
+
       <div className="flex w-full flex-col justify-center px-4 lg:w-1/2 lg:px-12">
         <div className="mx-auto w-full max-w-md">
           <div className="mb-6">
