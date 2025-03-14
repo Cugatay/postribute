@@ -14,6 +14,7 @@ export default function LoginPage() {
   const passwordRef = useRef<HTMLInputElement>(null);
   const [isPasswordHidden, setIsPasswordHidden] = useState(true);
   const [error, setError] = useState("");
+  const [isLoading, setIsLoading] = useState(false);
 
   // const { data: session } = useSession();
 
@@ -34,18 +35,22 @@ export default function LoginPage() {
           <form
             onSubmit={async (e) => {
               e.preventDefault();
+              setIsLoading(true);
               try {
                 const res = await signIn("credentials", {
                   email: emailRef.current?.value,
                   password: passwordRef.current?.value,
-                  redirect: false,
+                  redirectTo: "/dashboard",
                 });
 
                 if (res?.error) {
                   passwordRef.current!.value = "";
                   setError("Invalid email or password");
                 }
-              } catch { }
+              } catch {
+                console.log("error");
+              }
+              setIsLoading(false);
             }}
             className="mt-4"
           >
