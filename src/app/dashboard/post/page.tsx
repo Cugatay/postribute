@@ -68,7 +68,9 @@ export default function PostPage() {
             )}
 
             <div className="ml-4">
-              <CardTitle>{post.title}</CardTitle>
+              <CardTitle className="max-w-52 truncate text-sm lg:max-w-3xl">
+                {post.title}
+              </CardTitle>
               <div className="text-muted-foreground mt-3 hidden flex-wrap gap-4 text-sm md:flex">
                 <div className="flex items-center gap-1">
                   <Eye className="h-4 w-4" />
