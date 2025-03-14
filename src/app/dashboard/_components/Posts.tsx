@@ -35,49 +35,57 @@ export default async function Posts() {
             <Link
               href={`/dashboard/post/?pid=${post.id}`}
               key={idx}
-              className="relative flex justify-between rounded-lg border p-3 shadow-sm sm:h-28 sm:p-4"
+              className="flex w-full flex-col rounded-lg border p-3 shadow-sm sm:p-4"
             >
-              <div className="items-center sm:flex">
-                {post.imgUrl ? (
-                  <img
-                    src={post.imgUrl}
-                    alt={post.title}
-                    className="aspect-video w-full rounded-md object-cover sm:aspect-auto sm:h-full sm:w-28"
-                  />
-                ) : (
-                  <div className="aspect-video w-full rounded-md bg-gray-400 object-cover sm:aspect-auto sm:h-full sm:w-28" />
-                )}
+              <div className="relative flex w-full justify-between">
+                <div className="items-center sm:flex">
+                  {post.imgUrl ? (
+                    <img
+                      src={post.imgUrl}
+                      alt={post.title}
+                      className="aspect-video w-full rounded-md object-cover sm:aspect-auto sm:h-full sm:w-28"
+                    />
+                  ) : (
+                    <div className="aspect-video w-full rounded-md bg-gray-400 object-cover sm:aspect-auto sm:h-full sm:w-28" />
+                  )}
 
-                <div className="mt-2 sm:ml-4 sm:mt-0">
-                  <h2 className="text-center text-lg font-semibold sm:text-start sm:text-xl">
-                    {post.title}
-                  </h2>
+                  <div className="mt-2 sm:ml-4 sm:mt-0">
+                    <h2 className="text-center text-lg font-semibold sm:text-start sm:text-xl">
+                      {post.title}
+                    </h2>
 
-                  <div className="text-muted-foreground mt-3 flex flex-wrap justify-center gap-4 text-sm sm:justify-start">
-                    <div className="flex items-center gap-1">
-                      <Eye className="h-4 w-4" />
-                      <span>{total.views.toLocaleString()} views</span>
-                    </div>
-                    <div className="flex items-center gap-1">
-                      <MousePointerClick className="h-4 w-4" />
-                      <span>{total.clicks.toLocaleString()} Clicks</span>
+                    <div className="text-muted-foreground mt-3 flex flex-wrap justify-center gap-4 text-sm sm:justify-start">
+                      <div className="flex items-center gap-1">
+                        <Eye className="h-4 w-4" />
+                        <span>{total.views.toLocaleString()} views</span>
+                      </div>
+                      <div className="flex items-center gap-1">
+                        <MousePointerClick className="h-4 w-4" />
+                        <span>{total.clicks.toLocaleString()} Clicks</span>
+                      </div>
                     </div>
                   </div>
                 </div>
+
+                <div className="absolute right-2 top-2 flex h-max flex-col items-end justify-between sm:relative lg:right-0 lg:top-0">
+                  <PostBadge status={post.status} />
+
+                  {/* <Badge className="h-max rounded-lg bg-green-100 text-green-800 shadow-none hover:bg-green-100"> */}
+                  {/*   {post.status} */}
+                  {/* </Badge> */}
+
+                  {/* <div className="text-lg"> */}
+                  {/*   <span className="text-muted-foreground font-medium">$15/</span> */}
+                  {/*   <span className="text-primary font-bold">35</span> */}
+                  {/* </div> */}
+                </div>
               </div>
 
-              <div className="absolute right-2 top-2 flex h-max flex-col items-end justify-between sm:relative lg:right-0 lg:top-0">
-                <PostBadge status={post.status} />
-
-                {/* <Badge className="h-max rounded-lg bg-green-100 text-green-800 shadow-none hover:bg-green-100"> */}
-                {/*   {post.status} */}
-                {/* </Badge> */}
-
-                {/* <div className="text-lg"> */}
-                {/*   <span className="text-muted-foreground font-medium">$15/</span> */}
-                {/*   <span className="text-primary font-bold">35</span> */}
-                {/* </div> */}
-              </div>
+              {post.error && (
+                <div className="mt-5 w-full rounded-lg border border-red-200 bg-red-100 px-3 py-1.5 font-medium text-red-800">
+                  Error: {post.error}
+                </div>
+              )}
             </Link>
           );
         })}

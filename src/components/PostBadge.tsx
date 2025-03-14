@@ -8,6 +8,7 @@ const backgroundColors = {
   verified: "#dcfce7",
   live: "#dbeafe",
   finished: "#f3f4f6",
+  error: "#fee2e2",
 };
 
 const textColors = {
@@ -15,6 +16,7 @@ const textColors = {
   verified: "#166534",
   live: "#1e40af",
   finished: "#1f2937",
+  error: "#991b1b",
 };
 
 export default function PostBadge({ status }: IProps) {

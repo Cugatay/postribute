@@ -90,6 +90,7 @@ model Post {
   // clicks    String // JSON: {value: number, lastUpdated: new Date().getTime()}
   analytics PostAnalytic[]
   createdAt DateTime       @default(now())
+  error     String?
 }
 
 model PostAnalytic {
