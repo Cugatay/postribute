@@ -1,7 +1,17 @@
 "use client";
 
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { type ChartConfig } from "@/components/ui/chart";
+import {
+  Tooltip,
+  TooltipContent,
+  TooltipProvider,
+  TooltipTrigger,
+} from "@/components/ui/tooltip";
+import {
+  Popover,
+  PopoverContent,
+  PopoverTrigger,
+} from "@/components/ui/popover";
 import { Eye, MousePointerClick, Users } from "lucide-react";
 import { Progress } from "@/components/ui/progress";
 import UsageData from "./_components/UsageData";
@@ -111,6 +121,30 @@ export default function PostPage() {
                   className="data-[active=true]:bg-primary/10 relative z-30 flex h-28 w-32 flex-1 flex-col items-center justify-center gap-1 border-t text-left even:border-l sm:border-l sm:border-t-0"
                   onClick={() => setActiveChart(chart)}
                 >
+                  {key === "clicks" && total?.clicks === 0 ? (
+                    <Popover>
+                      <PopoverTrigger asChild>
+                        <div className="border-primary text-primary absolute right-2 top-2 flex h-4 w-4 items-center justify-center rounded-full border text-xs font-semibold">
+                          ?
+                        </div>
+                      </PopoverTrigger>
+                      <PopoverContent
+                        className="w-max bg-black/70 text-white backdrop-blur-md"
+                        side="bottom"
+                      >
+                        <p className="text-base font-semibold">
+                          Why my click count is zero?
+                        </p>
+                        <p className="mt-2 max-w-xs text-sm md:max-w-sm">
+                          If you haven&apos;t added the analytics tool we
+                          provide for you, it&apos;s natural to see your click
+                          count as zero since we&apos;re not able to follow it
+                          without our analytics script. But don&apos;t be
+                          afraid, your click count is not zero in reality
+                        </p>
+                      </PopoverContent>
+                    </Popover>
+                  ) : null}
                   <span className="text-muted-foreground text-center text-sm font-medium">
                     {chartConfig[chart].label}
                   </span>
