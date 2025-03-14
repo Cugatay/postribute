@@ -5,7 +5,8 @@ interface IProps {
 }
 const backgroundColors = {
   "under review": "#fef9c3",
-  verified: "#dcfce7",
+  // verified: "#dcfce7",
+  "scheduled to share": "#dcfce7",
   live: "#dbeafe",
   finished: "#f3f4f6",
   error: "#fee2e2",
@@ -13,7 +14,8 @@ const backgroundColors = {
 
 const textColors = {
   "under review": "#854d0e",
-  verified: "#166534",
+  // verified: "#166534",
+  "scheduled to share": "#166534",
   live: "#1e40af",
   finished: "#1f2937",
   error: "#991b1b",
