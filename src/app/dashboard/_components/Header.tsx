@@ -20,16 +20,17 @@ export default function DashboardHeader() {
         </Link>
       </div>
 
-      <div className="hidden md:flex md:flex-1 md:items-center md:gap-4">
-        <div className="relative w-full max-w-md">
-          <Search className="text-muted-foreground absolute left-2.5 top-2.5 h-4 w-4" />
-          <Input
-            type="search"
-            placeholder="Search..."
-            className="bg-muted w-full pl-8 md:w-[300px] lg:w-[400px]"
-          />
-        </div>
-      </div>
+      <div></div>
+      {/* <div className="hidden md:flex md:flex-1 md:items-center md:gap-4"> */}
+      {/*   <div className="relative w-full max-w-md"> */}
+      {/*     <Search className="text-muted-foreground absolute left-2.5 top-2.5 h-4 w-4" /> */}
+      {/*     <Input */}
+      {/*       type="search" */}
+      {/*       placeholder="Search..." */}
+      {/*       className="bg-muted w-full pl-8 md:w-[300px] lg:w-[400px]" */}
+      {/*     /> */}
+      {/*   </div> */}
+      {/* </div> */}
 
       <UserNav />
 
