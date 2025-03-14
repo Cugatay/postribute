@@ -5,6 +5,8 @@ import { type Metadata } from "next";
 
 import { TRPCReactProvider } from "@/trpc/react";
 import { SessionProvider } from "next-auth/react";
+import { GoogleAnalytics } from "@next/third-parties/google";
+import { env } from "@/env";
 
 export const metadata: Metadata = {
   title: "Postribute",
@@ -19,6 +21,7 @@ export default async function RootLayout({
     <html lang="en" className={`${GeistSans.variable}`}>
       <body>
         <SessionProvider>
+          <GoogleAnalytics gaId={env.NEXT_PUBLIC_GOOGLE_ANALYTICS_ID} />
           <TRPCReactProvider>{children}</TRPCReactProvider>
         </SessionProvider>
       </body>
