@@ -50,7 +50,7 @@ export default async function Posts() {
                   )}
 
                   <div className="mt-2 sm:ml-4 sm:mt-0">
-                    <h2 className="max-w-3xl truncate text-center text-lg font-semibold sm:text-start sm:text-xl">
+                    <h2 className="w-[calc(100vw-52px)] truncate text-center text-lg font-semibold sm:max-w-xs sm:text-start sm:text-xl md:max-w-sm xl:max-w-3xl">
                       {post.title}
                     </h2>
 
