@@ -1,11 +1,20 @@
 import { z } from "zod";
 
-import { createTRPCRouter, protectedProcedure } from "@/server/api/trpc";
-import getSiteData from "@/server/get-site-data";
+import {
+  createTRPCRouter,
+  protectedProcedure,
+  publicProcedure,
+} from "@/server/api/trpc";
+import getSiteData, { getSiteCoursy } from "@/server/get-site-data";
 import { TRPCError } from "@trpc/server";
 import isScriptIncluded from "@/server/check-script-import";
 
 export const postRouter = createTRPCRouter({
+  deneme: publicProcedure.query(async () => {
+    const data = await getSiteCoursy("https://us.meeeshop.com/");
+
+    return data;
+  }),
   getOG: protectedProcedure
     .input(z.object({ link: z.string() }))
     .mutation(async ({ input }) => {
